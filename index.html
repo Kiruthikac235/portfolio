@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Kiruthika | Portfolio</title>
+<style>
+/* ===== Reset & Body ===== */
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{
+  scroll-behavior:smooth;
+  font-family:'Times New Roman', Times, serif;
+  background:#0f0c29;
+  color:#fff;
+}
+
+/* ===== Navbar ===== */
+nav{
+  position:fixed;top:0;left:0;width:100%;background:#111;padding:15px 0;text-align:center;z-index:1000;
+}
+nav a{
+  color:#fff;margin:0 15px;text-decoration:none;font-weight:bold;transition:0.3s;
+}
+nav a:hover{color:#00c6ff;}
+
+/* ===== Sections ===== */
+section{
+  min-height:100vh;padding:100px 10%;display:flex;align-items:center;justify-content:center;flex-direction:column;
+}
+
+/* ===== Home ===== */
+#home{flex-direction:row;justify-content:space-between;gap:40px;align-items:center;}
+#home .left{flex:1;text-align:left;}
+.profile-pic{
+  width:260px;height:260px;border-radius:50%;border:4px solid #fff;object-fit:cover;transition:transform 0.3s;
+}
+.profile-pic:hover{transform:scale(1.05);}
+#home h1{margin-top:20px;font-size:2.4rem;color:#00c6ff;}
+#home p{margin:12px 0;font-size:1.05rem;}
+.btn{
+  padding:10px 18px;background:#00c6ff;color:#111;border:none;border-radius:6px;cursor:pointer;text-decoration:none;font-weight:bold;transition:0.25s;margin-top:10px;display:inline-block;
+}
+.btn:hover{background:#fff;color:#111;}
+
+/* ===== Quick Intro ===== */
+.intro-box{
+  background:linear-gradient(135deg,#38bdf8,#a855f7);
+  padding:22px;border-radius:14px;max-width:420px;width:100%;
+  text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.45);margin-bottom:20px;
+}
+.intro-box h2{margin-bottom:12px;color:#fff;font-size:1.25rem;}
+.intro-box p{color:#fff;line-height:1.4;font-size:1rem;}
+.social-boxes{display:flex;gap:12px;justify-content:center;margin-top:12px;}
+.social-box{padding:8px 12px;border-radius:10px;background:#111;color:#fff;font-weight:bold;text-decoration:none;transition:0.2s;}
+.social-box.linkedin{background:#0A66C2;}
+.social-box.github{background:#333;}
+.social-box.email{background:#E94335;}
+.social-box:hover{transform:scale(1.05);opacity:0.95;}
+
+/* ===== About ===== */
+#about h2{font-size:2rem;margin-bottom:18px;color:#00c6ff;}
+.about-box{background:#222;padding:22px;border-radius:12px;max-width:900px;box-shadow:0 5px 20px rgba(0,0,0,0.3);line-height:1.8;}
+.about-box p{font-size:1.18rem;color:#e6e6e6;}
+.about-points{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:14px;}
+.about-point{background:rgba(255,255,255,0.03);padding:10px;border-radius:8px;border-left:4px solid #00c6ff;transition:0.2s;display:flex;align-items:center;gap:10px;}
+.about-point span{font-size:1.2rem;}
+
+/* ===== Education ===== */
+#education h2{font-size:2rem;margin-bottom:18px;color:#00c6ff;}
+.edu-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;max-width:1100px;width:100%;}
+.edu-card{background:#222;padding:18px;border-radius:12px;text-align:center;transition:0.25s;box-shadow:0 5px 15px rgba(0,0,0,0.25);}
+.edu-card:hover{transform:translateY(-6px);background:#2a2a35;}
+.edu-icon{font-size:2rem;margin-bottom:10px;color:#00c6ff;}
+
+/* ===== Skills ===== */
+#skills h2{font-size:2rem;margin-bottom:18px;color:#00c6ff;}
+.skills-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;max-width:1000px;margin:0 auto;}
+.skill-card{background:#222;padding:22px;border-radius:12px;transition:0.25s;}
+.skill-card:hover{transform:translateY(-6px);background:#2a2a35;}
+.skill-card h3{margin-bottom:14px;color:#a855f7;font-size:1.3rem;}
+.skill{margin:12px 0;font-weight:500;}
+.progress{width:100%;background:rgba(255,255,255,0.06);border-radius:10px;height:18px;overflow:hidden;}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#a855f7);transition:width 1.4s ease;}
+/* Soft Skills */
+.soft-skills{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
+.skill-badge{background:rgba(0,255,255,0.08);color:#0ff;padding:10px 14px;border-radius:20px;font-size:1rem;}
+
+/* ===== Projects ===== */
+#projects h2{font-size:2rem;margin-bottom:18px;color:#00c6ff;}
+.projects-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;max-width:1100px;margin:0 auto;}
+.project{background:#222;padding:16px;border-radius:10px;text-align:center;transition:0.25s;}
+.project img{width:100%;height:160px;object-fit:cover;border-radius:8px;margin-bottom:10px;}
+.project:hover{transform:translateY(-6px);background:#2a2a35;}
+
+/* ===== Internships ===== */
+#internships h2{font-size:2rem;margin-bottom:18px;color:#00c6ff;}
+.internships-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;max-width:1100px;margin:0 auto;}
+.internship{background:#222;padding:16px;border-radius:10px;text-align:center;transition:0.25s;}
+.internship img{width:100%;height:180px;object-fit:contain;border-radius:8px;margin-bottom:10px;}
+/* Certificate Image Border */
+.cert-border {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  border: 4px solid #00c6ff; /* Outer border color */
+  border-radius: 12px;
+  padding: 4px; /* Space between image and border */
+  box-shadow: 0 4px 15px rgba(0, 198, 255, 0.5); /* Glowing shadow effect */
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.cert-border:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(0, 198, 255, 0.7);
+}
+
+
+/* ===== Certifications ===== */
+#certifications h2{font-size:2rem;margin-bottom:18px;color:#00c6ff;}
+.cert-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;max-width:1100px;margin:0 auto;}
+.cert-card{background:linear-gradient(135deg,#38bdf8,#a855f7);padding:16px;border-radius:12px;text-align:center;color:#111;}
+
+/* ===== Contact ===== */
+#contact{padding:90px 10%;text-align:center;}
+#contact h2{font-size:2.3rem;color:#fff;margin-bottom:20px;background:linear-gradient(90deg,#0ff,#a855f7);display:inline-block;padding:10px 22px;border-radius:10px;}
+.contact-form{display:grid;gap:14px;max-width:500px;margin:0 auto;background:#1e1e2f;border-left:4px solid #0ff;border-radius:12px;padding:22px;}
+.contact-form input,.contact-form textarea{width:100%;padding:14px;border-radius:8px;border:none;background:#2a2a3d;color:#fff;font-size:1rem;}
+.contact-form button{padding:14px;border-radius:30px;border:none;background:linear-gradient(90deg,#0ff,#a855f7);color:#111;font-weight:bold;cursor:pointer;font-size:1rem;}
+
+/* ===== Footer ===== */
+footer{padding:18px;text-align:center;background:#0f0f12;color:#bbb;margin-top:30px;}
+
+/* Responsive tweaks */
+@media (max-width:900px){
+  section{padding:70px 6%;}
+  #home{flex-direction:column;gap:18px;padding-top:120px;}
+  .profile-pic{width:200px;height:200px;}
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <a href="#home">🏠 Home</a>
+  <a href="#about">🙋 About</a>
+  <a href="#education">🎓 Education</a>
+  <a href="#skills">🛠 Skills</a>
+  <a href="#projects">💡 Projects</a>
+  <a href="#internships">💼 Internships</a>
+  <a href="#certifications">📜 Certifications</a>
+  <a href="#contact">📞 Contact</a>
+</nav>
+
+<!-- Home -->
+<section id="home">
+  <div class="left">
+    <img src="profile.jpg" alt="Profile" class="profile-pic">
+    <h1>Hi, I'm Kiruthika S ✨</h1>
+    <p>👩‍💻 B.E CSE Student | 🌐 Web Developer | 🤖 ML Enthusiast</p>
+    <a href="resume/T.Kiruthika.pdf" class="btn" target="_blank">📖 View Resume</a>
+    <a href="resume/T.Kiruthika.pdf" class="btn" download>⬇️ Download Resume</a>
+  </div>
+
+  <div class="right">
+    <div class="intro-box">
+      <h2>🌟 Quick Intro</h2>
+      <p>Passionate coder 💻, ML enthusiast 🤖, and UI/UX lover 🎨. I create projects that are practical and fun 🚀</p>
+      <div class="social-boxes">
+        <a href="https://www.linkedin.com/in/kiruthika-kiruthika-9005532a9/" target="_blank" class="social-box linkedin">LinkedIn</a>
+        <a href="https://github.com/Kiruthikac235" target="_blank" class="social-box github">GitHub</a>
+        <a href="mailto:kiruthikacsc111@gmail.com" class="social-box email">Email</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <h2>🙋 About Me</h2>
+  <div class="about-box">
+    <p>
+      🌟 I’m Kiruthika — a Computer Science Engineering student who loves building real-world software.
+      I enjoy crafting clean, user-friendly interfaces, building ML models 🤖 that solve practical problems,
+      and automating repetitive tasks ⚡ to make life easier. I’m a fast learner 🚀, problem solver 💡,
+      and I enjoy turning ideas into reality!
+    </p>
+    <div class="about-points">
+      <div class="about-point"><span>💻</span> Web Development</div>
+      <div class="about-point"><span>🤖</span> Machine Learning</div>
+      <div class="about-point"><span>🛠</span> Automation</div>
+      <div class="about-point"><span>🎨</span> UI/UX Design</div>
+      <div class="about-point"><span>🚀</span> Fast Learner</div>
+      <div class="about-point"><span>🌟</span> Problem Solver</div>
+    </div>
+  </div>
+</section>
+
+<!-- Education -->
+<section id="education">
+  <h2>🎓 Education</h2>
+  <div class="edu-container">
+    <div class="edu-card">
+      <div class="edu-icon">🎓</div>
+      <h3>B.E CSE</h3>
+      <p>Chettinad College of Engineering, 2026 — 83.17%</p>
+    </div>
+    <div class="edu-card">
+      <div class="edu-icon">🏫</div>
+      <h3>HSC</h3>
+      <p>St Therasa Girls Hr. Sec. School, 2022 — 82%</p>
+    </div>
+    <div class="edu-card">
+      <div class="edu-icon">📚</div>
+      <h3>SSLC</h3>
+      <p>Sarada Girls Hr. Sec. School, 2020 — 78%</p>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <h2>🛠 Skills</h2>
+  <div class="skills-container">
+    <div class="skill-card">
+      <h3>💻 Technical Skills</h3>
+      <div class="skill"><div>☕ Java</div><div class="progress"><div class="progress-bar" style="width:90%"></div></div></div>
+      <div class="skill"><div>🐍 Python</div><div class="progress"><div class="progress-bar" style="width:85%"></div></div></div>
+      <div class="skill"><div>🔧 C & C++</div><div class="progress"><div class="progress-bar" style="width:75%"></div></div></div>
+      <div class="skill"><div>🌐 HTML & CSS</div><div class="progress"><div class="progress-bar" style="width:95%"></div></div></div>
+    </div>
+
+    <div class="skill-card">
+      <h3>🌟 Soft Skills</h3>
+      <div class="soft-skills">
+        <div class="skill-badge">🤝 Team Management</div>
+        <div class="skill-badge">👩‍💼 Leadership</div>
+        <div class="skill-badge">💬 Communication</div>
+        <div class="skill-badge">🧠 Problem Solving</div>
+        <div class="skill-badge">⏳ Time Management</div>
+        <div class="skill-badge">🔄 Adaptability</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+  <h2>💡 Projects</h2>
+  <div class="projects-container">
+    <div class="project"><img src="projects/movie.jpg" alt="Movie"><h3>🎬 Online Movie Ticket Booking</h3><p>Browse movies, select seats, simulate payments.</p></div>
+    <div class="project"><img src="projects/temperature.jpg" alt="Temp"><h3>🌡 Smart Temperature Detection</h3><p>Automated sensor system to monitor temperature.</p></div>
+    <div class="project"><img src="projects/banking.jpg" alt="Bank"><h3>🏦 Online Banking System</h3><p>Secure user registration, transfers, and accounts.</p></div>
+    <div class="project"><img src="projects/scraper.jpg" alt="Scraper"><h3>🛒 Amazon Scraper</h3><p>Tool to scrape product data with Excel exports.</p></div>
+    <div class="project"><img src="projects/fakenews.jpg" alt="Fake News"><h3>📰 Fake News Detection</h3><p>ML pipeline for news classification.</p></div>
+    <div class="project"><img src="projects/housing.jpg" alt="Housing"><h3>🏠 Boston Housing Prediction</h3><p>Regression models to predict prices.</p></div>
+    <!-- Newly Added Projects -->
+    <div class="project"><img src="projects/foodgallery.jpg" alt="Food Gallery"><h3>🍽 Food Gallery</h3><p>Interactive gallery showcasing delicious food items with filter & search options.</p></div>
+    <div class="project"><img src="projects/musicplayer.jpg" alt="Music Player"><h3>🎵 Music Player</h3><p>Web-based music player with play, pause, playlist, and volume control.</p></div>
+  </div>
+</section>
+<!-- Internships -->
+<section id="internships">
+  <h2>💼 Internships</h2>
+  <div class="internships-container">
+    
+    <!-- CodeAlpha Internship -->
+    <div class="internship">
+      <img src="internships/codealpha_certificate.jpg" alt="CodeAlpha" class="cert-border">
+      <h3>🌟 CodeAlpha Internship</h3>
+      <p><strong>Role:</strong> Web Development Intern</p>
+      <p><strong>Duration:</strong> 1 Month (2025)</p>
+      <p>✅ Built projects like Calculator, Image Gallery, and Music Player.</p>
+    </div>
+
+    <!-- Cybernaut Internship -->
+    <div class="internship">
+      <img src="internships/cybernaut_certificate.jpg" alt="Cybernaut" class="cert-border">
+      <h3>🌟 Cybernaut Internship</h3>
+      <p><strong>Role:</strong> AI/ML Intern</p>
+      <p><strong>Duration:</strong> 1 Month (2025)</p>
+      <p>✅ Worked on Face Recognition, Plant Disease Detection, and Amazon Scraper.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- Certifications -->
+<section id="certifications">
+  <h2>📜 Certifications</h2>
+  <div class="cert-container">
+    <div class="cert-card">👩‍💻 Tech Trio (Python, C++, Java) — Cybernaut</div>
+    <div class="cert-card">🤖 Deep Learning (IIT Ropar) — NPTEL</div>
+    <div class="cert-card">⌨️ Typewriting English — Govt. Exam</div>
+    <div class="cert-card">💡 Getting Started with AI — IBM SkillsBuild</div>
+    <div class="cert-card">⚙️ Foundation course on IR4.0</div>
+    <div class="cert-card">🛡 Workshop: Ethical Hacking — KSR</div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <h2>📞 Contact Me</h2>
+  <form class="contact-form" onsubmit="event.preventDefault(); alert('Demo only: Message sent!')">
+    <input type="text" placeholder="👤 Your Name" required>
+    <input type="email" placeholder="📧 Your Email" required>
+    <textarea rows="5" placeholder="💬 Your Message" required></textarea>
+    <button type="submit">📩 Send Message</button>
+  </form>
+</section>
+
+<!-- Footer -->
+<footer>
+  © 2025 Kiruthika. Built with ❤️ using HTML, CSS & JS.
+</footer>
+
+</body>
+</html>
+
